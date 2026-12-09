@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Forest Fire</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1b4332, #2d6a4f);
+            padding: 30px 15px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 620px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 { text-align: center; color: #1b4332; margin-bottom: 25px; font-size: 28px; }
+
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        label { display: block; font-size: 14px; font-weight: 600; color: #333333; margin-bottom: 6px; }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus { outline: none; border-color: #2d6a4f; }
+
+        .submit-row { grid-column: span 2; text-align: center; margin-top: 8px; }
+
+        button {
+            background: #ff6b35;
+            color: #ffffff;
+            border: none;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #e5501b; }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            background: #e9f5ec;
+            border-left: 5px solid #2d6a4f;
+            border-radius: 8px;
+            text-align: center;
+            color: #1b4332;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .error {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fdecea;
+            border-left: 5px solid #d62828;
+            border-radius: 8px;
+            color: #d62828;
+            text-align: center;
+        }
+
+        .back { display: block; text-align: center; margin-top: 20px; color: #2d6a4f; text-decoration: none; font-size: 14px; }
+
+        @media (max-width: 560px) {
+            form { grid-template-columns: 1fr; }
+            .submit-row { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>🔥 Predict Forest Fire</h1>
+
+        <form method="POST" action="/predict">
+            <div>
+                <label>Temperature</label>
+                <input type="number" step="any" name="temp" required>
+            </div>
+            <div>
+                <label>Relative Humidity (RH)</label>
+                <input type="number" step="any" name="rh" required>
+            </div>
+            <div>
+                <label>Wind Speed (Ws)</label>
+                <input type="number" step="any" name="ws" required>
+            </div>
+            <div>
+                <label>Rain</label>
+                <input type="number" step="any" name="rain" required>
+            </div>
+            <div>
+                <label>FFMC</label>
+                <input type="number" step="any" name="ffmc" required>
+            </div>
+            <div>
+                <label>DMC</label>
+                <input type="number" step="any" name="dmc" required>
+            </div>
+            <div>
+                <label>ISI</label>
+                <input type="number" step="any" name="isi" required>
+            </div>
+            <div>
+                <label>Classes</label>
+                <input type="number" step="any" name="classes" required>
+            </div>
+            <div>
+                <label>Region</label>
+                <input type="number" step="any" name="region" required>
+            </div>
+
+            <div class="submit-row">
+                <button type="submit">Predict</button>
+            </div>
+        </form>
+
+        {% if result is not none %}
+        <div class="result">Predicted Fire Weather Index (FWI): {{ result }}</div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">Error: {{ error }}</div>
+        {% endif %}
+
+        <a href="/" class="back">← Back to Home</a>
+    </div>
+
+</body>
+</html>
